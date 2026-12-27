@@ -19,7 +19,7 @@ for arch in arm64 arm; do
     aapt dump badging "$apk" | grep -F "name='com.edadeal.android' versionCode='$code' versionName='26.50.0'"
     mode=duxxed
     out="$tmp/$mode-$arch.apk"
-    java -Xmx2400m -jar "$jarfile" patch -p edadeal-duxxed-1.0.1.mpp --unsigned -o "$out" "$apk"
+    java -Xmx2400m -jar "$jarfile" patch -p edadeal-duxxed-1.0.2.mpp --unsigned -o "$out" "$apk"
     aapt dump badging "$out" | grep -F "name='com.edadeal.android.duxxed' versionCode='$code' versionName='26.50.0'"
     aapt dump badging "$out" | grep -F "native-code: '$abi'"
     zipalign -c -P 16 4 "$out"
